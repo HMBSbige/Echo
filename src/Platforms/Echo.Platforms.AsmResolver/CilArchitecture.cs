@@ -27,13 +27,15 @@ namespace Echo.Platforms.AsmResolver
             _variables = parentBody.LocalVariables
                 .Select(v => new CilVariable(v))
                 .ToArray();
-            
-            _parameters = parentBody.Owner.Parameters
+
+            var owner = parentBody.Owner
+                        ?? throw new ArgumentException("The CIL method body must have an owner.", nameof(parentBody));
+            _parameters = owner.Parameters
                 .Select(p => new CilParameter(p))
                 .ToList();
 
-            if (parentBody.Owner.Signature!.HasThis)
-                _parameters.Insert(0, new CilParameter(parentBody.Owner.Parameters.ThisParameter!));
+            if (owner.Signature!.HasThis)
+                _parameters.Insert(0, new CilParameter(owner.Parameters.ThisParameter!));
         }
 
         /// <summary>
@@ -109,7 +111,7 @@ namespace Echo.Platforms.AsmResolver
             if (instruction.IsLdloc())
                 variablesBuffer.Add(GetLocal(instruction.GetLocalVariable(MethodBody.LocalVariables)));
             else if (instruction.IsLdarg())
-                variablesBuffer.Add(GetParameter(instruction.GetParameter(MethodBody.Owner.Parameters)));
+                variablesBuffer.Add(GetParameter(instruction.GetParameter(MethodBody.Owner!.Parameters)!));
         }
 
         /// <inheritdoc />
@@ -118,7 +120,7 @@ namespace Echo.Platforms.AsmResolver
             if (instruction.IsStloc())
                 variablesBuffer.Add(GetLocal(instruction.GetLocalVariable(MethodBody.LocalVariables)));
             else if (instruction.IsStarg())
-                variablesBuffer.Add(GetParameter(instruction.GetParameter(MethodBody.Owner.Parameters)));
+                variablesBuffer.Add(GetParameter(instruction.GetParameter(MethodBody.Owner!.Parameters)!));
         }
     }
 }

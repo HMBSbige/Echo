@@ -89,6 +89,13 @@ namespace Echo.Platforms.AsmResolver.Emulation
         /// </returns>
         IMethodDescriptor? ResolveMethod(CilExecutionContext context, CilInstruction instruction, IList<BitVector> arguments);
 
+        /// <summary>
+        /// Resolves the target method and arguments stored in an unknown delegate object.
+        /// </summary>
+        /// <param name="context">The context in which the delegate is invoked.</param>
+        /// <param name="delegateObject">The delegate object handle.</param>
+        /// <param name="arguments">The invocation arguments.</param>
+        /// <returns>The resolved target method, or <c>null</c> when it cannot be resolved.</returns>
         IMethodDescriptor? ResolveDelegateTarget(CilExecutionContext context, ObjectHandle delegateObject, IList<BitVector> arguments);
 
         /// <summary>

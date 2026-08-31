@@ -17,7 +17,7 @@ namespace Echo.Platforms.AsmResolver.Emulation.Dispatch.Variables
             var factory = context.Machine.ValueFactory;
 
             // Extract parameter in opcode or operand.
-            var parameter = instruction.GetParameter(frame.Body!.Owner.Parameters);
+            var parameter = instruction.GetRequiredParameter(context);
 
             // Push address on top of stack.
             long address = frame.GetArgumentAddress(parameter.Index);
